@@ -37,6 +37,7 @@ This repository tracks my daily progress in mastering Data Structures and Algori
 - [x] Palindrome Number (Easy) [Palindrome.java]
 - [x] Trapping Rainwater Problem (Hard) [Rainwater.java]
 - [x] Convert Roman Number to Integer - [RomanInt.java]
+- [x] Palindrome Integer [PalindromeInt.java] 
 
 ## 🎯 Goals
 - [x] Master basic sorting algorithms.
