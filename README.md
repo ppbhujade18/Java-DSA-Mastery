@@ -20,7 +20,7 @@ This repository tracks my daily progress in mastering Data Structures and Algori
     
 - Strings (Strings.java) :
   -  Palindrome checker, Shortest Path calculator, and Lexicographical String comparison.
-  - Basics/: Core Java practice files.
+  - Basics/: Core Java practice files. 
 - StringBuilder (string1.java):
   -  Uppercase conversion
   -  String Compression ( String2.java)
