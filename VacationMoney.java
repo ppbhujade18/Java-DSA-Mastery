@@ -1,4 +1,5 @@
-public class Infosys { /*
+public class VacationMoney { 
+	/*
 Problem Breakdown
 
 • Initial State. You start with initial money M.
@@ -9,8 +10,22 @@ Problem Breakdown
    your train fare is halved, rounded up: \(\lceil Fare[i] / 2 \rceil\).
 • Constraint & Goal. Your balance cannot drop below 0 on any day. Find the maximum money remaining after day N-1 
   (or return -1 if it is impossible to survive all N days).
+  
  */
-
+/*
+ * Problem: Infosys Coding Assessment (Vacation Money Optimizer)
+ * Date: Dec 7, 2026  
+ * 
+ * EXAM POST-MORTEM:
+ * During the exam, I failed all test cases due to an ArrayIndexOutOfBoundsException 
+ * (using exp[i+1] instead of just updating a single variable). I also mutated 
+ * the input array by halving the 'fare' array in place. 
+ * 
+ * LESSON LEARNED: 
+ * 1. Never try to store day-by-day history in an array unless asked. Just use a running variable.
+ * 2. Never mutate input arrays.
+ * 3. Trace the loop on paper before typing.
+ */
     public static long maxHoldMoney(int N, int M, int C, int H, int[] pay, int[] fare) {
     // 1. Buy the railcard initially
         long currentMoney = M - C; 
