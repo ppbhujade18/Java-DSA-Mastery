@@ -1,25 +1,27 @@
 public class Mergesort {
-    public static int[] sortArray(int[] nums) {
-        mergeSort(nums, 0, nums.length-1);
-        return nums;
+    public static void printarr(int[] nums){
+        for(int i=0; i<nums.length;i++){
+            System.out.print(nums[i] + " "); // for print array
+        }
+        System.out.println();
     }
     public static void mergeSort(int nums[], int si, int ei){
-        int mid = si+ (ei-si)/2;
+        int mid = si+ (ei-si)/2; //divide 
 
         if(si>=ei){
             return;
         }
 
-        mergeSort(nums, si, mid);
-        mergeSort(nums, mid+1, ei);
-        merge(nums, si, mid, ei);
+        mergeSort(nums, si, mid); //left part of array
+        mergeSort(nums, mid+1, ei); //right part of array
+        merge(nums, si, mid, ei); //merged left and right
     }
 
     public static void merge(int nums[], int si, int mid, int ei){
-        int temp [] = new int[ei-si+1];
-        int i=si;
-        int j= mid+1;
-        int k=0;
+        int temp [] = new int[ei-si+1]; //temp array
+        int i=si;   //iterator for left part
+        int j= mid+1; //iterator for right part
+        int k=0;  //iterator for temp array
 
         while(i<=mid && j<=ei){
             if(nums[i]< nums[j]){
@@ -46,6 +48,7 @@ public class Mergesort {
 
     public static void main(String[] args) {
         int nums [] = {6,3,9,5,2,8};
-        System.out.println(sortArray(nums));
+        mergeSort(nums, 0, nums.length-1);
+        printarr(nums);
     }
-}
+} 
