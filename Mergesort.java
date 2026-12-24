@@ -1,54 +1,71 @@
 public class Mergesort {
-    public static void printarr(int[] nums){
-        for(int i=0; i<nums.length;i++){
-            System.out.print(nums[i] + " "); // for print array
+
+    public static void printArr(int[] nums) {
+        for (int i = 0; i < nums.length; i++) {
+            System.out.print(nums[i] + " ");
         }
         System.out.println();
     }
-    public static void mergeSort(int nums[], int si, int ei){
-        int mid = si+ (ei-si)/2; //divide 
 
-        if(si>=ei){
+    // Merge Sort (Divide & Conquer)
+    // Time Complexity: O(n log n) in all cases (best, average, worst)
+    // Space Complexity: O(n) auxiliary array + O(log n) recursion stack
+    // Stable sort: ties favor the left subarray (nums[i] < nums[j])
+    public static void mergeSort(int nums[], int si, int ei) {
+        // Base case: 0 or 1 element is already sorted
+        if (si >= ei) {
             return;
         }
 
-        mergeSort(nums, si, mid); //left part of array
-        mergeSort(nums, mid+1, ei); //right part of array
-        merge(nums, si, mid, ei); //merged left and right
+        int mid = si + (ei - si) / 2; // Avoids integer overflow
+
+        // Divide: recursively sort left and right halves
+        mergeSort(nums, si, mid);
+        mergeSort(nums, mid + 1, ei);
+
+        // Conquer: merge the two sorted halves
+        merge(nums, si, mid, ei);
     }
 
-    public static void merge(int nums[], int si, int mid, int ei){
-        int temp [] = new int[ei-si+1]; //temp array
-        int i=si;   //iterator for left part
-        int j= mid+1; //iterator for right part
-        int k=0;  //iterator for temp array
+    public static void merge(int nums[], int si, int mid, int ei) {
+        int temp[] = new int[ei - si + 1];
 
-        while(i<=mid && j<=ei){
-            if(nums[i]< nums[j]){
+        int i = si;       // Pointer for left sorted half [si..mid]
+        int j = mid + 1;  // Pointer for right sorted half [mid+1..ei]
+        int k = 0;        // Pointer for temp array
+
+        // Compare elements from both halves and pick the smaller one
+        while (i <= mid && j <= ei) {
+            if (nums[i] < nums[j]) { // '<' preserves stability
                 temp[k] = nums[i];
-                i++; k++;
-            }else{
+                i++;
+                k++;
+            } else {
                 temp[k] = nums[j];
-                j++; k++;
+                j++;
+                k++;
             }
         }
 
-        while(i<= mid){
+        // Copy remaining elements from left half, if any
+        while (i <= mid) {
             temp[k++] = nums[i++];
         }
 
-        while(j<=ei){
-            temp[k++] =nums[j++];
+        // Copy remaining elements from right half, if any
+        while (j <= ei) {
+            temp[k++] = nums[j++];
         }
 
-        for(int c =si; c<=ei; c++){
-            nums[c] = temp[c-si];
+        // Copy merged result back into original array at correct positions
+        for (int c = si; c <= ei; c++) {
+            nums[c] = temp[c - si];
         }
     }
 
     public static void main(String[] args) {
-        int nums [] = {6,3,9,5,2,8};
-        mergeSort(nums, 0, nums.length-1);
-        printarr(nums);
+        int nums[] = {6, 3, 9, 5, 2, 8};
+        mergeSort(nums, 0, nums.length - 1);
+        printArr(nums);
     }
-} 
+}
