@@ -28,6 +28,9 @@ This repository tracks my daily progress in mastering Data Structures and Algori
   - 'Oops.java' (Object Creation, Encapsulation: accessible only inside this class, Using 'this' keyword to resolve variable shadowing)
   - `Oops1.java` (Encapsulation: Private fields with public getters and setters).
   - `Constructors.java` (Constructor Overloading: Parameterized and Non-parameterized constructors).
+- Backtracking:
+-`Backtrack.java` (String subsets using include/exclude recursion, O(2^n)).
+- `Backtracking.java` (Array modification and backtracking state restoration).
  
 ## 🏆 LeetCode Progress
 - [x] Two Sum (Easy) - [tSum.java]
