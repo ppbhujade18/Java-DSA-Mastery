@@ -31,6 +31,7 @@ This repository tracks my daily progress in mastering Data Structures and Algori
 - Backtracking:
 -`Backtrack.java` (String subsets using include/exclude recursion, O(2^n)).
 - `Backtracking.java` (Array modification and backtracking state restoration).
+- `Permutation.java` (Enumeration backtracking: all string permutations, O(n * n!) time).
  
 ## 🏆 LeetCode Progress
 - [x] Two Sum (Easy) - [tSum.java]
