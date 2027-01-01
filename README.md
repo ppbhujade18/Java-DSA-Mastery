@@ -48,5 +48,6 @@ This repository tracks my daily progress in mastering Data Structures and Algori
 - [x] Master basic sorting algorithms.
 - [x] Solve complex array problems.
 - [x] 30 Problems on leetcode.
+- [ ] 60 Problems on leetcode.
 - [ ] Create mini project  
 - [ ] Build a full-stack Java backend project (Coming Soon).
